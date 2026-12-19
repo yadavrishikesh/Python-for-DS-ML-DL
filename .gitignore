@@ -1,0 +1,16 @@
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.synctex.gz
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+penguins_clean.csv
+.DS_Store

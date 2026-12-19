@@ -1,0 +1,138 @@
+%% ================================================================
+%% Shared Beamer preamble for the IIT Mandi short courses by Rishikesh Yadav
+%%   * Introduction to Python for Data Science, Machine & Deep Learning
+%%   * Bayesian Neural Networks and Probabilistic Deep Learning
+%% Same look as the Spatial Statistics Workshop (ISI Delhi, Dec 2026) lectures.
+%%
+%% Use in a lecture file:
+%%   \documentclass[10pt,aspectratio=169,hyperref={colorlinks=true,urlcolor=blue}]{beamer}
+%%   \input{shortcourse-preamble.tex}
+%%
+%% Helpers:
+%%   \section{...}             -> automatic "Where are we?" roadmap slide
+%%   \quickcheck{Q}{A}         -> question slide; answer appears on click
+%%   \takeaways{\item ...}     -> "Key takeaways" slide closing a section
+%%   \tryit{...}               -> pointer to the Colab notebook
+%%   \video{url}{text}         -> red "play" icon + link to a video
+%%   \readme{url}{text}        -> blue "book" icon + link to a reading
+%%   \aside{...}               -> small grey aside (often a joke)
+%%   \clock{10--20 min}        -> timing hint in a frame title
+%%   \lstset{style=py}         -> Python code listings (default here)
+%% ================================================================
+\usetheme[progressbar=frametitle, sectionpage=none, numbering=fraction]{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,calc,fit,decorations.pathreplacing,backgrounds}
+
+\definecolor{rblue}{HTML}{276DC3}
+\definecolor{pyblue}{HTML}{306998}
+\definecolor{pyyellow}{HTML}{FFD43B}
+\definecolor{codebg}{HTML}{F7F7F4}
+\definecolor{codegreen}{HTML}{2F6F5E}
+\definecolor{codegrey}{HTML}{7C8296}
+\definecolor{codestr}{HTML}{A6802D}
+\definecolor{alertbg}{HTML}{FDF3E1}
+\definecolor{hlred}{HTML}{B03A2E}
+\definecolor{ytred}{HTML}{E62117}
+\definecolor{orangeA}{HTML}{E08214}
+\definecolor{purpleA}{HTML}{6A51A3}
+
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\scriptsize\ttfamily,
+  keywordstyle=\color{pyblue}\bfseries,
+  commentstyle=\color{codegrey}\itshape,
+  stringstyle=\color{codestr},
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{codebg!70!black},
+  showstringspaces=false, breaklines=true,
+  columns=fullflexible, keepspaces=true,
+  morekeywords={True,False,None,as,with,lambda,self,yield},
+  deletekeywords={print,len,range,sum,max,min,type,list,dict,set,tuple,int,float,str,input,id,map,filter,zip,sorted,abs,round,open},
+  upquote=true,
+  literate={≈}{{$\approx$}}1 {→}{{$\rightarrow$}}1 {σ}{{$\sigma$}}1 {μ}{{$\mu$}}1,
+  xleftmargin=4pt, xrightmargin=4pt, aboveskip=4pt, belowskip=2pt,
+}
+\lstdefinestyle{sh}{
+  language=bash,
+  basicstyle=\scriptsize\ttfamily,
+  keywordstyle=\color{pyblue}\bfseries,
+  commentstyle=\color{codegrey}\itshape,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{codebg!70!black},
+  showstringspaces=false, breaklines=true,
+  columns=fullflexible, keepspaces=true, upquote=true,
+  xleftmargin=4pt, xrightmargin=4pt, aboveskip=4pt, belowskip=2pt,
+}
+\lstdefinestyle{out}{
+  basicstyle=\scriptsize\ttfamily\color{codegreen},
+  backgroundcolor=\color{white}, frame=leftline, rulecolor=\color{codegreen},
+  columns=fullflexible, keepspaces=true, breaklines=true, upquote=true,
+  xleftmargin=6pt, aboveskip=0pt, belowskip=2pt,
+}
+\lstset{style=py}
+
+\setbeamercolor{block title alerted}{fg=white,bg=codestr}
+\setbeamercolor{block body alerted}{bg=alertbg}
+\setbeamercolor{block title}{fg=white,bg=rblue}
+\setbeamercolor{block body}{bg=rblue!6}
+\setbeamercolor{block title example}{fg=white,bg=codegreen}
+\setbeamercolor{block body example}{bg=codegreen!6}
+
+\newcommand{\code}[1]{\texttt{\color{rblue}#1}}
+\newcommand{\clock}[1]{\hfill{\footnotesize\color{codegrey}[#1]}}
+\newcommand{\tryit}[1]{\begin{alertblock}{Try it in the Colab notebook}#1\end{alertblock}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\refs}[1]{{\color{codegrey}\scriptsize[#1]}}
+\newcommand{\aside}[1]{{\color{codegrey}\scriptsize\itshape #1}}
+
+%% ---- link icons --------------------------------------------------------
+\newcommand{\playicon}{\tikz[baseline=-0.6ex]{\fill[ytred,rounded corners=1.2pt] (-0.19,-0.13) rectangle (0.19,0.13);
+  \fill[white] (-0.06,-0.075) -- (0.09,0) -- (-0.06,0.075) -- cycle;}}
+\newcommand{\bookicon}{\tikz[baseline=-0.6ex]{\fill[rblue,rounded corners=0.8pt] (-0.16,-0.13) rectangle (0.16,0.13);
+  \draw[white,line width=0.5pt] (0,-0.11) -- (0,0.11); \draw[white,line width=0.35pt] (-0.12,0.05) -- (-0.04,0.05) (0.04,0.05) -- (0.12,0.05) (-0.12,-0.02) -- (-0.04,-0.02) (0.04,-0.02) -- (0.12,-0.02);}}
+\newcommand{\video}[2]{\playicon\ \href{#1}{#2}}
+\newcommand{\readme}[2]{\bookicon\ \href{#1}{#2}}
+
+%% ---- Roadmap at the start of every section ---------------------------
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]{Where are we?}
+    \small
+    \setbeamertemplate{section in toc}[sections numbered]
+    \setbeamercolor{section in toc shaded}{fg=codegrey}
+    \tableofcontents[currentsection, hideallsubsections, sectionstyle=show/shaded]
+  \end{frame}
+}
+
+%% ---- Quick check: question, answer on next click ----------------------
+\newcommand{\quickcheck}[2]{%
+  \begin{frame}{Quick check}
+    \begin{exampleblock}{Question}\large #1\end{exampleblock}
+    \pause
+    \vspace{0.6em}
+    \begin{block}{Answer}#2\end{block}
+  \end{frame}
+}
+
+%% ---- Key takeaways closing a section ---------------------------------
+\newcommand{\takeaways}[2][]{%
+  \begin{frame}{Key takeaways}
+    \begin{block}{Remember}
+      \begin{itemize}#2\end{itemize}
+    \end{block}
+    \if\relax\detokenize{#1}\relax\else\vspace{0.4em}\tryit{#1}\fi
+  \end{frame}
+}
+
+\hypersetup{linkcolor=.}
+\author{Rishikesh Yadav \\ {\footnotesize Teaching assistant: Vedant Vibhor}}
+\institute{School of Mathematical and Statistical Sciences, IIT Mandi}

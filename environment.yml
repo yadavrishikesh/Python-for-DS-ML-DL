@@ -1,0 +1,16 @@
+name: pyds-course
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - jupyterlab
+  - pip
+  - pip:
+      - torch
+      - tensorflow
+      - tensorflow-probability[tf]
