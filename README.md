@@ -10,7 +10,7 @@ This course is its prerequisite.
 
 ## Slides
 
-[**Slides (PDF)**](slides/Python-for-DS-ML-DL.pdf) · LaTeX source: [`slides/Python-for-DS-ML-DL.tex`](slides/Python-for-DS-ML-DL.tex)
+[**Slides (PDF)**](slides/Python-for-DS-ML-DL.pdf)
 
 | min | Part |
 |---|---|
@@ -48,15 +48,13 @@ jupyter lab
 ## Repository layout
 
 ```
-slides/        Beamer source (.tex), compiled PDF, shared preamble
-slides/figures make_figures.py and the figures it draws
+slides/        the lecture slides (PDF)
 notebooks/     the Colab notebooks (.ipynb)
 notebooks/src  the same notebooks as plain Python scripts (percent format) + build_notebooks.py
 data/          penguins.csv (Palmer penguins)
 ```
 
-To rebuild: `python notebooks/src/build_notebooks.py` (scripts → notebooks),
-`cd slides/figures && python make_figures.py`, then `cd slides && latexmk -pdf Python-for-DS-ML-DL.tex`.
+To rebuild the notebooks: `python notebooks/src/build_notebooks.py` (scripts → notebooks).
 
 ## Data and credits
 
