@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the lab scripts in notebooks/src/*.py into Colab notebooks in notebooks/.
+"""Turn the lab scripts in notebooks/src/*.py into ONE Colab notebook, notebooks/Python_Course_All_Labs.ipynb.
 
 Each script is written in the "percent" format:
     # %% [markdown]
@@ -8,8 +8,8 @@ Each script is written in the "percent" format:
     # %%
     x = 1   # a code cell
 
-Every notebook gets an "Open in Colab" badge as its first cell.
-It also writes Python_Course_All_Labs.ipynb: all labs in one notebook, separated by banners.
+Each lab script becomes one part of the notebook, introduced by a large coloured banner.
+(build() can still write a single lab as its own notebook if ever needed.)
 Usage:  python3 notebooks/src/build_notebooks.py
 """
 import json
@@ -174,7 +174,5 @@ def build_combined(paths):
 
 
 if __name__ == "__main__":
-    labs = sorted(SRC.glob("[0-9]*.py"))
-    for p in labs:
-        build(p)
-    build_combined(labs)
+    # Only the single combined notebook is published (one notebook is easier to teach from).
+    build_combined(sorted(SRC.glob("[0-9]*.py")))

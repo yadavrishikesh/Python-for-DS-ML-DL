@@ -22,28 +22,26 @@ This course is its prerequisite.
 | 85–105 | 6. Machine-learning workflows: preprocessing, train/test, cross-validation, scikit-learn |
 | 105–120 | 7. Deep-learning ecosystems: PyTorch, TensorFlow/Keras, TensorFlow Probability |
 
-## Hands-on notebooks (1 hour)
+## Hands-on notebook (1 hour)
 
-**One notebook for the whole session (recommended for teaching):**
-[`Python_Course_All_Labs.ipynb`](notebooks/Python_Course_All_Labs.ipynb) contains all four labs in order, each
-introduced by a large coloured "Part k of 4" banner and closed by an "End of Part" line. Use Colab's table of
-contents (☰ on the left) to jump between parts.
+Everything is in **one notebook**, [`Python_Course_All_Labs.ipynb`](notebooks/Python_Course_All_Labs.ipynb):
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yadavrishikesh/Python-for-DS-ML-DL/blob/main/notebooks/Python_Course_All_Labs.ipynb)
 
-The same four labs are also available as separate notebooks:
+Each part starts with a large coloured "Part k of 4" banner and ends with an "End of Part" line; use Colab's
+table of contents (☰ on the left) to jump between parts.
 
-| # | Notebook | What you do | Time | Open |
-|---|---|---|---|---|
-| 1 | [`01_Python_Basics.ipynb`](notebooks/01_Python_Basics.ipynb) | variables, lists, dictionaries, loops, functions; 3 exercises | 15 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yadavrishikesh/Python-for-DS-ML-DL/blob/main/notebooks/01_Python_Basics.ipynb) |
-| 2 | [`02_NumPy_Pandas_Visualisation.ipynb`](notebooks/02_NumPy_Pandas_Visualisation.ipynb) | arrays, broadcasting; Palmer penguins: clean, group, plot; Simpson's paradox | 20 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yadavrishikesh/Python-for-DS-ML-DL/blob/main/notebooks/02_NumPy_Pandas_Visualisation.ipynb) |
-| 3 | [`03_ML_Workflow_ScikitLearn.ipynb`](notebooks/03_ML_Workflow_ScikitLearn.ipynb) | split, pipeline, cross-validation, tuning, test; data leakage on pure noise; over-fitting | 15 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yadavrishikesh/Python-for-DS-ML-DL/blob/main/notebooks/03_ML_Workflow_ScikitLearn.ipynb) |
-| 4 | [`04_Deep_Learning_Teaser.ipynb`](notebooks/04_Deep_Learning_Teaser.ipynb) | autograd, the training loop, the same network in PyTorch and Keras, TFP distributions | 10 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yadavrishikesh/Python-for-DS-ML-DL/blob/main/notebooks/04_Deep_Learning_Teaser.ipynb) |
+| Part | What you do | Time |
+|---|---|---|
+| 1 · Python basics | variables, lists, dictionaries, loops, functions; 3 exercises | 15 min |
+| 2 · NumPy, pandas and plots | arrays, broadcasting; Palmer penguins: clean, group, plot; Simpson's paradox | 20 min |
+| 3 · Machine learning with scikit-learn | split, pipeline, cross-validation, tuning, test; data leakage on pure noise; over-fitting | 15 min |
+| 4 · Deep learning teaser | autograd, the training loop, the same network in PyTorch and Keras, TFP distributions | 10 min |
 
-Exercises are marked ✍️; solutions hide under *Show solution*. Every notebook runs top to bottom as it is
-(run times on a laptop CPU: 5 s, 10 s, 10 s, 30 s; Colab is similar).
+Exercises are marked ✍️; solutions hide under *Show solution*. The notebook runs top to bottom as it is
+(about a minute on a laptop CPU; Colab is similar).
 
-Notebook 04 uses PyTorch, TensorFlow and TensorFlow Probability, which Colab normally ships; if one is missing,
-the first code cell installs it.
+Part 4 uses PyTorch, TensorFlow and TensorFlow Probability, which Colab normally ships; if one is missing,
+its first code cell installs it.
 
 ## Running locally instead of Colab
 
@@ -57,12 +55,12 @@ jupyter lab
 
 ```
 slides/        the lecture slides (PDF)
-notebooks/     the Colab notebooks (.ipynb)
-notebooks/src  the same notebooks as plain Python scripts (percent format) + build_notebooks.py
+notebooks/     the Colab notebook (.ipynb)
+notebooks/src  the four parts as plain Python scripts (percent format) + build_notebooks.py
 data/          penguins.csv (Palmer penguins)
 ```
 
-To rebuild the notebooks: `python notebooks/src/build_notebooks.py` (scripts → notebooks).
+To rebuild the notebook: `python notebooks/src/build_notebooks.py` (scripts → notebook).
 
 ## Data and credits
 
