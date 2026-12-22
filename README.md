@@ -24,6 +24,14 @@ This course is its prerequisite.
 
 ## Hands-on notebooks (1 hour)
 
+**One notebook for the whole session (recommended for teaching):**
+[`Python_Course_All_Labs.ipynb`](notebooks/Python_Course_All_Labs.ipynb) contains all four labs in order, each
+introduced by a large coloured "Part k of 4" banner and closed by an "End of Part" line. Use Colab's table of
+contents (☰ on the left) to jump between parts.
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yadavrishikesh/Python-for-DS-ML-DL/blob/main/notebooks/Python_Course_All_Labs.ipynb)
+
+The same four labs are also available as separate notebooks:
+
 | # | Notebook | What you do | Time | Open |
 |---|---|---|---|---|
 | 1 | [`01_Python_Basics.ipynb`](notebooks/01_Python_Basics.ipynb) | variables, lists, dictionaries, loops, functions; 3 exercises | 15 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yadavrishikesh/Python-for-DS-ML-DL/blob/main/notebooks/01_Python_Basics.ipynb) |
